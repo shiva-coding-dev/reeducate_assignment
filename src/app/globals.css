@@ -1,26 +1,56 @@
 @import "tailwindcss";
 
+@theme {
+  --color-background: #FAF7F2;
+  --color-foreground: #1F2937;
+  
+  --color-primary: #B91C1C;
+  --color-secondary: #7F1D1D;
+  --color-accent: #D4A373;
+  --color-blue-accent: #2563EB;
+  
+  --color-text: #1F2937;
+  --color-text-muted: #4B5563;
+
+  --color-surface: #FFFFFF;
+  --color-surface-alt: #F5E6CC;
+
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-playfair);
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #FAF7F2;
+  --foreground: #1F2937;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading), serif;
+}
+
+.academic-card {
+  @apply bg-white border border-gray-100 rounded-2xl shadow-sm transition-all duration-300;
+}
+
+.academic-card-hover {
+  @apply hover:shadow-lg hover:-translate-y-2 hover:border-accent/40;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+}
+
+.btn-primary {
+  @apply inline-flex justify-center items-center gap-2 bg-primary hover:bg-secondary text-white px-8 py-3.5 rounded-lg font-medium transition-all shadow-sm hover:shadow-md;
+}
+
+.btn-secondary {
+  @apply inline-flex justify-center items-center gap-2 bg-white hover:bg-gray-50 text-text px-8 py-3.5 rounded-lg font-medium transition-all border border-gray-200 shadow-sm hover:shadow-md;
 }
